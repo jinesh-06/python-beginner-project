@@ -1,48 +1,72 @@
 # Python Beginner Practice
 
-A collection of small Python projects for practicing Python fundamentals, file handling, CSV data, pandas, and basic chatbot behavior.
+A collection of beginner-friendly Python projects covering core Python,
+terminal applications, chatbots, data analysis, visualization, and machine
+learning.
 
 ## Projects
 
-| Project | Description |
-| --- | --- |
-| `Greet_bot` | Asks for a name and prints a personalized welcome message. |
-| `Calculator` | Performs basic arithmetic and stores calculation history in a text file. |
-| `Console_chatbot` | A keyword-based chatbot that analyzes a short list of student marks. |
-| `Chat_bot` | A chatbot with persistent JSON history, date/time replies, and CSV student analysis. |
-| `pandas_Practice` | Loads, cleans, analyzes, and exports a pandas student performance dataset. |
+| Project | Topics | Description |
+| --- | --- | --- |
+| [`Greet_bot`](Greet_bot) | Input, strings, `time` | Greets the user and welcomes them to Python. |
+| [`Calculator`](Calculator) | Functions, loops, file I/O | Performs arithmetic operations and saves calculation history. |
+| [`Console_chatbot`](Console_chatbot) | Lists, dictionaries, keyword matching | A console chatbot that also summarizes student marks. |
+| [`Chat_bot`](Chat_bot) | Classes, JSON, CSV, environment variables | A persistent chatbot with chat history and detailed student analysis. |
+| [`pandas_Practice`](pandas_Practice) | pandas, data cleaning, grouping | Cleans student performance data and calculates averages and categories. |
+| [`EDA  Titanic`](EDA%20%20Titanic) | pandas, NumPy, seaborn, matplotlib | Explores the Titanic dataset and analyzes factors related to survival. |
+| [`house_price_regression`](house_price_regression) | Scikit-learn, pipelines, regression | Compares a baseline model with random forest house-price prediction. |
 
 ## Requirements
 
 - Python 3.10 or newer
-- `pandas`
-- `python-dotenv`
+- pandas
+- NumPy
+- matplotlib
+- seaborn
+- scikit-learn
+- python-dotenv
 
-Install the external packages with:
-
-```bash
-python -m pip install pandas python-dotenv
-```
-
-## Run a Project
-
-Run commands from the repository root.
-
-### Greeting Bot
+Install the shared dependencies:
 
 ```bash
-python Greet_bot/greet_bot.py
+python -m pip install pandas numpy matplotlib seaborn scikit-learn python-dotenv
 ```
 
-Enter a name when prompted. Leaving the name empty prints a missing-name message.
-
-### Calculator
+For the house-price project, its local requirements file can also be used:
 
 ```bash
-python Calculator/Calculator.py
+cd house_price_regression
+python -m pip install -r requirements.txt
 ```
 
-Supported operations:
+## Getting Started
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone https://github.com/jinesh-06/python-beginner-project.git
+cd python-beginner-project
+```
+
+Run each project from its own directory unless noted otherwise.
+
+## Greeting Bot
+
+```bash
+cd Greet_bot
+python greet_bot.py
+```
+
+Enter a name when prompted. An empty name displays a missing-name message.
+
+## Calculator
+
+```bash
+cd Calculator
+python Calculator.py
+```
+
+Available operations:
 
 - Addition
 - Subtraction
@@ -54,17 +78,21 @@ Supported operations:
 - Clear calculation history
 - Exit
 
-History is stored in `calculation_history.txt` in the directory from which the script is run.
+Calculation history is written to `calculation_history.txt` in the directory
+where the script is run.
 
-### Console Chatbot
+## Console Chatbot
 
 ```bash
-python Console_chatbot/chatbot.py
+cd Console_chatbot
+python chatbot.py
 ```
 
-Supported keywords include `hello`, `hi`, `name`, `python`, `help`, and `how are you`. Enter `bye` to end the chat and show the conversation and student marks summary.
+The chatbot recognizes greetings and help commands, answers a few Python
+questions, and can summarize a built-in student marks list. Enter `bye` to
+finish the conversation.
 
-### Persistent Chatbot
+## Persistent Chatbot
 
 ```bash
 cd Chat_bot
@@ -73,41 +101,73 @@ python main.py
 
 Commands:
 
-- `history` - show previous chat messages
+- `history` - display previous chat messages
 - `students` - analyze `students.csv`
 - `bye` - end the conversation
 
-Chat history is saved in `Chat_bot/chat_history.json`.
-
-The chatbot name can be configured in `Chat_bot/.env`:
+Chat history is saved in `chat_history.json`. Configure the chatbot name with
+`Chat_bot/.env`:
 
 ```text
 BOT_NAME=PythonBot
 ```
 
-The CSV must contain the columns `name`, `python`, `math`, and `english`.
+The CSV must contain these columns:
 
-### Pandas Practice
+```text
+name,python,math,english
+```
+
+## Pandas Practice
 
 ```bash
 cd pandas_Practice
 python main.py
 ```
 
-This project:
+This project loads `Dataset/StudentsPerformance.csv`, removes duplicate rows,
+reports missing values, creates an average score and performance category,
+calculates grouped averages, and saves `clean.csv`.
 
-- Loads `Dataset/StudentsPerformance.csv`
-- Displays dataset information and missing values
-- Removes duplicate rows
-- Adds an average score and performance category
-- Calculates grouped averages
-- Finds high-performing students
-- Saves the cleaned data as `clean.csv`
+## Titanic EDA
+
+```bash
+cd "EDA  Titanic"
+python main.py
+```
+
+The script loads `data/train.csv` and:
+
+- Shows dataset structure and quality checks
+- Calculates summary statistics
+- Visualizes survival, gender, age, class, fare, and family size
+- Creates a correlation heatmap
+- Selects features for a future survival-prediction task
+
+Plots are displayed interactively by matplotlib or seaborn.
+
+## House Price Regression
+
+```bash
+cd house_price_regression
+python main.py
+```
+
+The script loads `data/train.csv`, preprocesses numeric and categorical
+features, compares mean-baseline and random forest models, and writes the
+following files to `outputs/`:
+
+- `model_comparison.csv`
+- `predictions.csv`
+- `actual_vs_predicted.png`
+- `feature_importance.png`
+
+It also prints model metrics, including MAE, RMSE, and R2 score.
 
 ## Project Structure
 
 ```text
-python_beginer_practice/
+python-beginner-project/
 |-- Calculator/
 |   `-- Calculator.py
 |-- Chat_bot/
@@ -121,11 +181,30 @@ python_beginer_practice/
 |   `-- greet_bot.py
 |-- pandas_Practice/
 |   |-- main.py
+|   |-- clean.csv
 |   `-- Dataset/
 |       `-- StudentsPerformance.csv
+|-- EDA  Titanic/
+|   |-- main.py
+|   `-- data/
+|       |-- train.csv
+|       |-- test.csv
+|       `-- gender_submission.csv
+|-- house_price_regression/
+|   |-- main.py
+|   |-- requirements.txt
+|   |-- data/
+|   |   |-- train.csv
+|   |   |-- test.csv
+|   |   |-- sample_submission.csv
+|   |   `-- data_description.txt
+|   `-- outputs/
+|       |-- predictions.csv
+|       `-- model_comparison.csv
 `-- README.md
 ```
 
 ## License
 
-This repository is a personal Python practice project. No license is currently specified.
+This repository is a personal Python practice project. No license is currently
+specified.
