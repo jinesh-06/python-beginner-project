@@ -1,24 +1,25 @@
 # Python Beginner Practice
 
-A collection of beginner-friendly Python projects covering core Python,
-terminal applications, chatbots, data analysis, visualization, and machine
+A collection of beginner-friendly Python projects covering core programming,
+command-line applications, chatbots, data analysis, visualization, and machine
 learning.
 
 ## Projects
 
 | Project | Topics | Description |
 | --- | --- | --- |
-| [`Greet_bot`](Greet_bot) | Input, strings, `time` | Greets the user and welcomes them to Python. |
-| [`Calculator`](Calculator) | Functions, loops, file I/O | Performs arithmetic operations and saves calculation history. |
-| [`Console_chatbot`](Console_chatbot) | Lists, dictionaries, keyword matching | A console chatbot that also summarizes student marks. |
-| [`Chat_bot`](Chat_bot) | Classes, JSON, CSV, environment variables | A persistent chatbot with chat history and detailed student analysis. |
-| [`pandas_Practice`](pandas_Practice) | pandas, data cleaning, grouping | Cleans student performance data and calculates averages and categories. |
-| [`EDA  Titanic`](EDA%20%20Titanic) | pandas, NumPy, seaborn, matplotlib | Explores the Titanic dataset and analyzes factors related to survival. |
-| [`house_price_regression`](house_price_regression) | Scikit-learn, pipelines, regression | Compares a baseline model with random forest house-price prediction. |
+| [`Greet_bot`](Greet_bot/) | Input, strings, `time` | Greets the user and welcomes them to Python. |
+| [`Calculator`](Calculator/) | Functions, loops, file I/O | Performs arithmetic operations and saves calculation history. |
+| [`Console_chatbot`](Console_chatbot/) | Lists, dictionaries, keyword matching | Answers simple questions and summarizes student marks. |
+| [`Chat_bot`](Chat_bot/) | Classes, JSON, CSV, environment variables | A persistent chatbot with saved history and student analysis. |
+| [`pandas_Practice`](pandas_Practice/) | pandas, cleaning, grouping | Cleans student-performance data and creates summaries. |
+| [`EDA  Titanic`](EDA%20%20Titanic/) | pandas, NumPy, seaborn, matplotlib | Performs exploratory analysis and visualizes Titanic survival patterns. |
+| [`classification_comparison`](classification_comparison/) | Classification, pipelines, model comparison | Compares logistic regression, decision tree, and random forest classifiers. |
+| [`house_price_regression`](house_price_regression/) | Regression, pipelines, model comparison | Compares a mean baseline with random forest house-price prediction. |
 
-## Requirements
+## General Requirements
 
-- Python 3.10 or newer
+- Python 3.14 or newer for the newer data and machine-learning projects
 - pandas
 - NumPy
 - matplotlib
@@ -26,29 +27,32 @@ learning.
 - scikit-learn
 - python-dotenv
 
-Install the shared dependencies:
+The beginner console projects require only the Python standard library unless
+they are using `python-dotenv`. Install shared packages with:
 
 ```bash
 python -m pip install pandas numpy matplotlib seaborn scikit-learn python-dotenv
 ```
 
-For the house-price project, its local requirements file can also be used:
+The machine-learning folders also include `pyproject.toml`, `uv.lock`, and a
+local virtual environment. On Windows, run them with `uv`:
 
 ```bash
-cd house_price_regression
-python -m pip install -r requirements.txt
+cd classification_comparison
+uv run python main.py
 ```
 
 ## Getting Started
 
-Clone the repository and enter the project directory:
+Clone the repository and enter the project directory from a terminal:
 
 ```bash
 git clone https://github.com/jinesh-06/python-beginner-project.git
 cd python-beginner-project
 ```
 
-Run each project from its own directory unless noted otherwise.
+Run each project from its own directory because many scripts use relative paths
+for data files and output folders.
 
 ## Greeting Bot
 
@@ -57,7 +61,8 @@ cd Greet_bot
 python greet_bot.py
 ```
 
-Enter a name when prompted. An empty name displays a missing-name message.
+Enter a name when prompted. If the name is blank, the program prints a
+missing-name message.
 
 ## Calculator
 
@@ -88,9 +93,9 @@ cd Console_chatbot
 python chatbot.py
 ```
 
-The chatbot recognizes greetings and help commands, answers a few Python
-questions, and can summarize a built-in student marks list. Enter `bye` to
-finish the conversation.
+The chatbot recognizes greetings and help commands, answers basic Python
+questions, and summarizes a built-in student marks list. Enter `bye` to end
+the conversation.
 
 ## Persistent Chatbot
 
@@ -140,17 +145,34 @@ The script loads `data/train.csv` and:
 
 - Shows dataset structure and quality checks
 - Calculates summary statistics
-- Visualizes survival, gender, age, class, fare, and family size
+- Visualizes survival, gender, age, passenger class, fare, and family size
 - Creates a correlation heatmap
-- Selects features for a future survival-prediction task
+- Prints focused observations based on the analysis
 
 Plots are displayed interactively by matplotlib or seaborn.
+
+## Classification Model Comparison
+
+```bash
+cd classification_comparison
+uv run python main.py
+```
+
+The project loads `dataset/Titanic-Dataset.csv`, preprocesses numeric and
+categorical features, and compares:
+
+- Logistic regression
+- Decision tree classifier
+- Random forest classifier
+
+It prints accuracy, precision, recall, and F1 score, then displays a confusion
+matrix and a model-comparison chart.
 
 ## House Price Regression
 
 ```bash
 cd house_price_regression
-python main.py
+uv run python main.py
 ```
 
 The script loads `data/train.csv`, preprocesses numeric and categorical
@@ -168,40 +190,15 @@ It also prints model metrics, including MAE, RMSE, and R2 score.
 
 ```text
 python-beginner-project/
-|-- Calculator/
-|   `-- Calculator.py
-|-- Chat_bot/
-|   |-- chatbot.py
-|   |-- main.py
-|   |-- students.csv
-|   `-- .env
-|-- Console_chatbot/
-|   `-- chatbot.py
-|-- Greet_bot/
-|   `-- greet_bot.py
-|-- pandas_Practice/
-|   |-- main.py
-|   |-- clean.csv
-|   `-- Dataset/
-|       `-- StudentsPerformance.csv
-|-- EDA  Titanic/
-|   |-- main.py
-|   `-- data/
-|       |-- train.csv
-|       |-- test.csv
-|       `-- gender_submission.csv
-|-- house_price_regression/
-|   |-- main.py
-|   |-- requirements.txt
-|   |-- data/
-|   |   |-- train.csv
-|   |   |-- test.csv
-|   |   |-- sample_submission.csv
-|   |   `-- data_description.txt
-|   `-- outputs/
-|       |-- predictions.csv
-|       `-- model_comparison.csv
-`-- README.md
+├── Calculator/
+├── Chat_bot/
+├── Console_chatbot/
+├── Greet_bot/
+├── pandas_Practice/
+├── EDA  Titanic/
+├── classification_comparison/
+├── house_price_regression/
+└── README.md
 ```
 
 ## License
