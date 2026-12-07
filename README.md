@@ -345,8 +345,3 @@ python-beginner-project/
 
 This repository is a personal Python practice project. No license is currently specified.
 
-## Author
-
-Jinesh R
-
-Python Programmer | AI/ML Enthusiast | Generative AI Developer
