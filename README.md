@@ -15,6 +15,7 @@ A collection of beginner-friendly Python projects covering core programming, com
 | [classification_comparison](classification_comparison/) | Classification, pipelines, model comparison | Compares logistic regression, decision tree, and random forest classifiers. |
 | [house_price_regression](house_price_regression/) | Regression, pipelines, model comparison | Compares a mean baseline with random forest house-price prediction. |
 | [ml_model_api_deployment](ml_model_api_deployment/) | Machine learning, Scikit-learn Pipeline, FastAPI, Joblib | Compares classification models, saves the best pipeline, and deploys Titanic survival predictions through a REST API. |
+| [text_classifier_api](text_classifier_api/) | NLP, TF-IDF, Naive Bayes, FastAPI | Trains an SMS spam classifier and serves Ham/Spam predictions through a REST API. |
 
 ## General Requirements
 
@@ -309,6 +310,47 @@ The confidence value is illustrative. Actual predictions depend on the trained m
 
 The API uses Pydantic for input validation and returns JSON responses containing the prediction and confidence.
 
+## SMS Text Classifier API
+
+```bash
+cd text_classifier_api
+uv sync
+```
+
+Train the TF-IDF and Multinomial Naive Bayes pipeline:
+
+```bash
+uv run python train.py
+```
+
+The training script cleans `dataset/spam.csv`, evaluates the model, and saves `models/spam_classifier.pkl`.
+
+Start the API:
+
+```bash
+uv run uvicorn app:app --reload --port 8000
+```
+
+The interactive documentation is available at `http://127.0.0.1:8000/docs`, and the classification endpoint is `POST /classify-text`.
+
+Example request:
+
+```json
+{
+    "message": "Congratulations! You won a free prize. Claim now!"
+}
+```
+
+Example response:
+
+```json
+{
+    "message": "Congratulations! You won a free prize. Claim now!",
+    "prediction": "spam",
+    "confidence": 0.98
+}
+```
+
 ## Project Structure
 
 ```text
@@ -338,6 +380,17 @@ python-beginner-project/
 │   ├── pyproject.toml
 │   └── README.md
 │
+├── text_classifier_api/
+│   ├── dataset/
+│   │   └── spam.csv
+│   ├── models/
+│   │   └── spam_classifier.pkl
+│   ├── train.py
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── pyproject.toml
+│   └── README.md
+│
 └── README.md
 ```
 
@@ -345,3 +398,11 @@ python-beginner-project/
 
 This repository is a personal Python practice project. No license is currently specified.
 
+## Author
+
+Jinesh R
+
+AI/ML Student | Python Programmer | Generative AI Enthusiast
+
+- GitHub: [jinesh-06](https://github.com/jinesh-06)
+- LinkedIn: [Jinesh R](https://linkedin.com/in/jinesh-r-979319388)
