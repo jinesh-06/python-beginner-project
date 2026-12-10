@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Assistant &amp; Document Q&amp;A</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="workspace-shell">
+      <aside class="documents-panel" aria-label="Uploaded Documents">
+        <div class="panel-header">
+          <div>
+            <h2>Knowledge Base</h2>
+            <p class="panel-subtitle">Upload PDF or TXT files for RAG Q&amp;A</p>
+          </div>
+          <span id="doc-count-badge" class="doc-count-badge">0 docs</span>
+        </div>
+
+        <form id="upload-form" class="upload-box">
+          <label for="doc-file-input" class="file-drop-label">
+            <span class="file-drop-title">Select PDF or TXT files</span>
+            <span id="selected-files-label" class="file-drop-hint">
+              Up to 10 documents per upload
+            </span>
+          </label>
+          <input
+            id="doc-file-input"
+            type="file"
+            name="files"
+            accept=".pdf,.txt,application/pdf,text/plain"
+            multiple
+            class="sr-only"
+          />
+          <button id="upload-btn" type="submit" class="upload-btn" disabled>
+            Upload &amp; Index
+          </button>
+        </form>
+
+        <div id="upload-status" class="upload-status" role="status" hidden></div>
+
+        <div class="doc-list-header">
+          <span>Indexed Documents</span>
+          <button id="refresh-docs-btn" type="button" class="text-btn">Refresh</button>
+        </div>
+
+        <ul id="documents-list" class="documents-list">
+          <li class="doc-empty">No documents uploaded yet.</li>
+        </ul>
+      </aside>
+
+      <div class="app-shell">
+        <header class="chat-header">
+          <div class="header-title-group">
+            <h1>Student Assistant</h1>
+            <p id="mode-subtitle" class="header-subtitle">
+              Document Q&amp;A mode: answers grounded strictly in uploaded files
+            </p>
+          </div>
+          <div class="header-actions">
+            <div class="mode-toggle" role="group" aria-label="Chat mode">
+              <button
+                id="mode-rag-btn"
+                type="button"
+                class="mode-btn active"
+                data-mode="rag"
+              >
+                Document Q&amp;A
+              </button>
+              <button
+                id="mode-general-btn"
+                type="button"
+                class="mode-btn"
+                data-mode="general"
+              >
+                General Chat
+              </button>
+            </div>
+            <span id="session-badge" class="session-badge" title="Active browser session ID">
+              Session: ...
+            </span>
+            <button id="new-session-btn" type="button" class="secondary-btn">
+              New Chat
+            </button>
+            <a href="/docs" class="docs-link" target="_blank" rel="noopener noreferrer">
+              API Docs
+            </a>
+          </div>
+        </header>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+        <main id="chat-messages" class="chat-messages" aria-live="polite">
+          <div id="empty-state" class="empty-state">
+            <h2>Ready to help</h2>
+            <p id="empty-state-desc">
+              Upload PDF or TXT documents in the Knowledge Base panel, then ask questions
+              here. Answers cite source filenames and page numbers when available.
+            </p>
+            <div class="starter-prompts">
+              <button
+                type="button"
+                class="starter-btn"
+                data-prompt="What is the minimum attendance percentage?"
+              >
+                What is the minimum attendance percentage?
+              </button>
+              <button
+                type="button"
+                class="starter-btn"
+                data-prompt="Summarize the key rules in the uploaded documents."
+              >
+                Summarize the key rules in the uploaded documents.
+              </button>
+              <button
+                type="button"
+                class="starter-btn"
+                data-prompt="What is Python inheritance?"
+              >
+                What is Python inheritance?
+              </button>
+            </div>
+          </div>
+        </main>
+
+        <div id="loading-indicator" class="loading-indicator" hidden>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="loading-text">Waiting for response...</span>
+        </div>
+
+        <form id="chat-form" class="chat-input-bar" novalidate>
+          <label for="message-input" class="sr-only">Message</label>
+          <textarea
+            id="message-input"
+            name="message"
+            rows="1"
+            maxlength="10000"
+            placeholder="Ask a question about your uploaded documents..."
+            required
+          ></textarea>
+          <button id="send-button" type="submit" class="send-button">
+            Ask
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
