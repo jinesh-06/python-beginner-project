@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Knowledge Assistant &amp; Smart Text Classifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile top bar -->
+    <header class="mobile-header">
+      <button id="menuToggleBtn" class="icon-btn" aria-label="Toggle navigation">☰</button>
+      <span class="brand-title">AI Knowledge Studio</span>
+      <span id="mobileStatusDot" class="status-dot" title="Backend status"></span>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">AI</div>
+        <div>
+          <h1 class="brand-name">Knowledge Studio</h1>
+          <p class="brand-sub">RAG + ML Classifier</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-item active" data-section="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="chat">
+          <span class="nav-icon">💬</span>
+          <span>AI Chat</span>
+        </button>
+        <button class="nav-item" data-section="classifier">
+          <span class="nav-icon">🛡️</span>
+          <span>Text Classifier</span>
+        </button>
+        <button class="nav-item" data-section="documents">
+          <span class="nav-icon">📄</span>
+          <span>Documents</span>
+        </button>
+        <button class="nav-item" data-section="history">
+          <span class="nav-icon">🕘</span>
+          <span>History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-label">Backend API</span>
+            <span id="apiStatusBadge" class="badge badge-neutral">Checking...</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">SQLite DB</span>
+            <span id="dbStatusBadge" class="badge badge-neutral">--</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">ML Model</span>
+            <span id="mlStatusBadge" class="badge badge-neutral">--</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Gemini Key</span>
+            <span id="geminiStatusBadge" class="badge badge-neutral">--</span>
+          </div>
+        </div>
+        <a id="swaggerLink" href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener" class="docs-link">
+          Open Swagger /docs ↗
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div id="globalToast" class="toast hidden" role="alert"></div>
+
+      <!-- Section A: Dashboard -->
+      <section id="section-dashboard" class="page-section active">
+        <div class="section-header">
+          <div>
+            <h2>Overview Dashboard</h2>
+            <p class="section-subtitle">
+              Real-time metrics from SQLite storage, FAISS knowledge base, and ML evaluation.
+            </p>
+          </div>
+          <button id="refreshDashboardBtn" class="btn btn-secondary">↻ Refresh</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">Chat Sessions</div>
+            <div id="kpiSessions" class="kpi-value">0</div>
+            <div class="kpi-hint">Persisted in SQLite</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Indexed Documents</div>
+            <div id="kpiDocuments" class="kpi-value">0</div>
+            <div class="kpi-hint">PDF &amp; TXT knowledge base</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">ML Predictions</div>
+            <div id="kpiPredictions" class="kpi-value">0</div>
+            <div class="kpi-hint">Classified text records</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Selected ML Model</div>
+            <div id="kpiSelectedModel" class="kpi-value kpi-value-sm">--</div>
+            <div id="kpiTestF1" class="kpi-hint">Held-out test F1: --</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>ML Model Performance Summary</h3>
+              <span id="evalDatasetBadge" class="badge badge-primary">Real Evaluation</span>
+            </div>
+            <div id="modelEvalContainer" class="card-body">
+              <p class="muted-text">Loading model evaluation metrics...</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Model Comparison (5-Fold CV)</h3>
+              <span class="badge badge-violet">TF-IDF Pipeline</span>
+            </div>
+            <div id="modelComparisonContainer" class="card-body">
+              <p class="muted-text">Loading comparison table...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: AI Chat -->
+      <section id="section-chat" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>AI Knowledge Assistant</h2>
+            <p class="section-subtitle">
+              Answers grounded in your uploaded documents via FAISS + Google Gemini.
+            </p>
+          </div>
+          <div class="header-actions">
+            <span id="activeSessionBadge" class="session-pill">Session: --</span>
+            <button id="newChatBtn" class="btn btn-primary">+ New Conversation</button>
+          </div>
+        </div>
+
+        <div class="chat-layout">
+          <div class="card chat-panel">
+            <div id="chatMessages" class="chat-messages">
+              <div class="empty-state">
+                <div class="empty-icon">💡</div>
+                <h3>Ask a question about your documents</h3>
+                <p>
+                  Upload PDF or TXT documents in the <strong>Documents</strong> tab, then ask
+                  questions here. Every grounded answer displays its exact document sources.
+                </p>
+              </div>
+            </div>
+
+            <div id="chatLoading" class="chat-loading hidden">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span>Retrieving document context &amp; generating answer...</span>
+            </div>
+
+            <form id="chatForm" class="chat-input-area">
+              <textarea
+                id="chatInput"
+                rows="2"
+                placeholder="Ask a question grounded in your uploaded documents..."
+                required
+              ></textarea>
+              <button id="sendChatBtn" type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+
+          <aside class="card chat-sidebar-panel">
+            <div class="card-header">
+              <h3>Recent Sessions</h3>
+            </div>
+            <div id="chatSessionList" class="session-mini-list">
+              <p class="muted-text">No sessions yet.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section C: Text Classifier -->
+      <section id="section-classifier" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>Smart Text Classifier</h2>
+            <p class="section-subtitle">
+              Real-time binary classification (Normal vs Abuse / Offensive) using TF-IDF + Scikit-learn.
+            </p>
+          </div>
+        </div>
+
+        <div class="classifier-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Classify Input Text</h3>
+            </div>
+            <div class="card-body">
+              <form id="predictForm">
+                <label for="predictInput" class="field-label">Text to analyze</label>
+                <textarea
+                  id="predictInput"
+                  rows="5"
+                  placeholder="Enter a sentence, comment, or message to classify..."
+                  required
+                ></textarea>
+                <div class="classifier-actions">
+                  <div class="sample-buttons">
+                    <button type="button" class="btn-chip" data-sample="Thank you for sharing this helpful machine learning tutorial!">
+                      Sample: Polite
+                    </button>
+                    <button type="button" class="btn-chip" data-sample="You are an idiot and nobody wants you here.">
+                      Sample: Offensive
+                    </button>
+                  </div>
+                  <button id="predictBtn" type="submit" class="btn btn-primary">Analyze Text</button>
+                </div>
+              </form>
+
+              <div id="predictionResultCard" class="result-box hidden">
+                <div class="result-top">
+                  <span class="result-title">Prediction Result</span>
+                  <span id="predictionLabelBadge" class="badge">--</span>
+                </div>
+                <div id="confidenceRow" class="confidence-row">
+                  <div class="confidence-meta">
+                    <span>Calibrated Confidence</span>
+                    <strong id="predictionConfidenceText">--</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div id="predictionConfidenceBar" class="progress-fill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Predictions</h3>
+              <button id="refreshPredictionsBtn" class="btn btn-secondary btn-sm">↻ Refresh</button>
+            </div>
+            <div id="predictionsHistoryList" class="card-body history-scroll">
+              <p class="muted-text">No predictions recorded yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section D: Document Management -->
+      <section id="section-documents" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>Document Management</h2>
+            <p class="section-subtitle">
+              Upload PDF or TXT files to extract, chunk, embed, and index into FAISS.
+            </p>
+          </div>
+          <button id="reindexBtn" class="btn btn-secondary">🔄 Re-index All</button>
+        </div>
+
+        <div class="documents-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Upload Knowledge Document</h3>
+            </div>
+            <div class="card-body">
+              <form id="uploadForm" class="upload-box">
+                <input id="fileInput" type="file" accept=".pdf,.txt" required />
+                <p class="muted-text">Supported formats: <strong>.pdf</strong>, <strong>.txt</strong></p>
+                <button id="uploadBtn" type="submit" class="btn btn-primary">Upload &amp; Index</button>
+              </form>
+              <div id="uploadStatusMsg" class="upload-feedback hidden"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Uploaded Documents</h3>
+              <button id="refreshDocsBtn" class="btn btn-secondary btn-sm">↻ Refresh</button>
+            </div>
+            <div id="documentsListContainer" class="card-body">
+              <p class="muted-text">No documents uploaded yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section E: History -->
+      <section id="section-history" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>Conversation History</h2>
+            <p class="section-subtitle">
+              Persistent SQLite chat sessions. Click any session to reopen it in AI Chat.
+            </p>
+          </div>
+          <button id="refreshHistoryBtn" class="btn btn-secondary">↻ Refresh</button>
+        </div>
+
+        <div class="card">
+          <div id="historyTableContainer" class="card-body">
+            <p class="muted-text">Loading conversation history...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

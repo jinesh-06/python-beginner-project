@@ -1,0 +1,18 @@
+AI Knowledge Assistant & Smart Text Classifier - Reference Guide
+
+1. Machine Learning Overview
+Machine learning is a branch of artificial intelligence where algorithms learn patterns from historical data rather than following explicitly programmed rules. Common paradigms include supervised learning (classification and regression), unsupervised learning (clustering and dimensionality reduction), and reinforcement learning.
+
+2. Retrieval-Augmented Generation (RAG)
+Retrieval-Augmented Generation combines information retrieval with a Large Language Model (LLM). First, documents are split into overlapping chunks and converted into dense vector embeddings using a sentence-transformer model. Those vectors are stored in a similarity index such as FAISS. When a user asks a question, the query is embedded into the same vector space, the most similar chunks are retrieved using cosine similarity, and the retrieved context is passed to the LLM (Google Gemini) so answers stay grounded in verifiable source documents.
+
+3. Binary Text Classification with TF-IDF
+TF-IDF (Term Frequency-Inverse Document Frequency) converts raw text into numerical feature vectors that reflect how important a word or n-gram is to a document relative to a corpus. Linear models such as Logistic Regression, Linear Support Vector Machines (LinearSVC), and Multinomial Naive Bayes are strong, fast baselines for high-dimensional sparse TF-IDF text classification tasks such as detecting abusive or offensive language versus normal text.
+
+4. Evaluation Metrics
+Model quality in binary classification is evaluated using held-out test data across multiple metrics:
+- Accuracy: proportion of all predictions that are correct.
+- Precision: proportion of predicted positive (Abuse / Offensive) texts that are truly offensive.
+- Recall: proportion of actual offensive texts that the classifier successfully identifies.
+- F1-Score: harmonic mean of precision and recall, balancing false positives and false negatives.
+- Confusion Matrix: 2x2 breakdown showing true negatives, false positives, false negatives, and true positives.

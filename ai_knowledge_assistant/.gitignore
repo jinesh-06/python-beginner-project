@@ -1,0 +1,35 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment variables & secrets
+.env
+.env.local
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime vector store & uploaded documents
+rag/vector_store/*.faiss
+rag/vector_store/*.json
+rag/documents/*.pdf
+rag/documents/*.txt
+!rag/documents/sample_ai_ml_guide.txt
+
+# Raw downloaded dataset cache (optional large files)
+ml/dataset/*.csv
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
